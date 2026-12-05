@@ -18,7 +18,7 @@ export const data = {
   },
   summary: "Fight AI with AI.",
   heroHeadline: "Building agents that help security teams investigate threats.",
-  lastUpdated: "2026-10-26",
+  lastUpdated: "2026-12-05",
 
   taglines: {
     footerTagline: {
@@ -149,6 +149,15 @@ export const data = {
   ],
 
   projects: [
+    {
+      name: "Agent Tools",
+      languages: ["Go"],
+      url: "https://github.com/praneethravuri/vulcan",
+      description:
+        "A command-line toolkit for tasks like formatting JSON and compressing images, with structured output for scripts and AI agents.",
+      tags: ["CLI", "Agent tooling"],
+      techStack: ["Go"],
+    },
     {
       name: "Tether",
       image: "/images/projects/tether-v2.webp",

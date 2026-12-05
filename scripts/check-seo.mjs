@@ -47,7 +47,7 @@ const profile = graph.filter((entry) => entry["@type"] === "ProfilePage");
 assert.equal(profile.length, 1);
 assert.equal(profile[0].mainEntity["@id"], `${canonical}#person`);
 const projects = graph.filter((entry) => entry["@type"] === "SoftwareSourceCode");
-assert.equal(projects.length, 5);
+assert.equal(projects.length, 6);
 for (const project of projects) {
   assert.ok(
     project.programmingLanguage.every((language) =>

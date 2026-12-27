@@ -116,6 +116,8 @@ export const data = {
   work: [
     {
       company: "Tuskira",
+      logo: "/logos/tuskira.svg",
+      logoWide: true,
       title: "AI Engineer",
       startDate: "Dec 2025",
       endDate: "Present",
@@ -127,6 +129,8 @@ export const data = {
 
     {
       company: "Lumen",
+      logo: "/logos/lumen.svg",
+      logoWide: true,
       title: "Software Engineer",
       startDate: "Oct 2024",
       endDate: "Nov 2025",
@@ -138,6 +142,8 @@ export const data = {
 
     {
       company: "ADP",
+      logo: "/logos/adp.svg",
+      logoWide: true,
       title: "Full Stack Engineer Intern",
       startDate: "Jan 2022",
       endDate: "Jun 2022",
@@ -225,11 +231,15 @@ export const data = {
   education: [
     {
       institution: "George Mason University",
+      logo: "/logos/george-mason.png",
+      logoWide: true,
       location: "Fairfax, VA, USA",
       degree: "Master’s in Computer Science",
     },
     {
       institution: "Gokaraju Rangaraju Institute of Engineering and Technology",
+      logo: "/logos/griet.webp",
+      logoWide: true,
       shortInstitution: "GRIET",
       location: "Hyderabad, IN",
       degree: "Bachelor’s in Computer Science",

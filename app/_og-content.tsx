@@ -7,7 +7,7 @@ export function OGContent() {
   return (
     <div
       style={{
-        background: "#1E1E1C",
+        background: "#fdfdfc",
         width: "100%",
         height: "100%",
         display: "flex",
@@ -31,18 +31,18 @@ export function OGContent() {
           style={{
             fontSize: "72px",
             fontWeight: 700,
-            color: "#D8CBB3",
+            color: "#1a1714",
             margin: 0,
             letterSpacing: "-2px",
           }}
         >
           {ogFullName}
         </h1>
-        <p style={{ fontSize: "32px", color: "#D8CBB3", margin: 0 }}>{data.title}</p>
+        <p style={{ fontSize: "32px", color: "#595853", margin: 0 }}>{data.title}</p>
         <p
           style={{
             fontSize: "24px",
-            color: "#D8CBB3",
+            color: "#1a1714",
             margin: 0,
             maxWidth: "800px",
             textAlign: "center",
@@ -50,7 +50,7 @@ export function OGContent() {
         >
           {data.heroHeadline}
         </p>
-        <p style={{ fontSize: "20px", color: "#D8CBB3", margin: 0, marginTop: "20px" }}>
+        <p style={{ fontSize: "20px", color: "#8e8d86", margin: 0, marginTop: "20px" }}>
           {data.url.replace("https://", "")}
         </p>
       </div>

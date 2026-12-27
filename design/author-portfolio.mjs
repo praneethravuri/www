@@ -23,6 +23,7 @@ const data = {
   work: [
     {
       company: "Tuskira",
+      wide: true,
       title: "AI Engineer",
       dates: "Dec 2025 – Present · Chicago, IL, USA",
       description:
@@ -31,6 +32,7 @@ const data = {
     },
     {
       company: "Lumen",
+      wide: true,
       title: "Software Engineer",
       dates: "Oct 2024 – Nov 2025 · Richardson, TX, USA",
       description:
@@ -39,6 +41,7 @@ const data = {
     },
     {
       company: "ADP",
+      wide: true,
       title: "Full Stack Engineer Intern",
       dates: "Jan 2022 – Jun 2022 · Hyderabad, IN",
       description:
@@ -125,121 +128,129 @@ const data = {
 };
 
 const jsx = `
-const theme = defineVars(
+const lightTheme = defineVars(
   "Theme",
   {
     accent: "#2F6BFF",
-    background: "#1E1E1C",
-    foreground: "#D8CBB3",
-    line: "#3F3D37",
+    background: "#FDFDFC",
+    foreground: "#1A1714",
+    muted: "#6F6E68",
+    secondary: "#595853",
+    line: "#E5E5E3",
+    logo: "#FFFFFF",
   },
-  { mode: "Default" }
+  { mode: "Light" }
+);
+
+const darkTheme = defineVars(
+  "Theme Dark",
+  {
+    accent: "#2F6BFF",
+    background: "#161513",
+    foreground: "#F3EFE6",
+    muted: "#9A958B",
+    secondary: "#C8C3B8",
+    line: "#2F2D29",
+    logo: "#FFFFFF",
+  },
+  { mode: "Dark" }
 );
 
 const data = ${JSON.stringify(data)};
 
-function Badge(label) {
+function SectionHeading(theme, label) {
   return (
-    <Frame name="badge" flex="row" items="center" py={2} px={8} stroke={theme.line} rounded={999}>
-      <Text font="Inter" size={12} weight="medium" color={theme.foreground}>{label}</Text>
-    </Frame>
+    <Text font="Inter" size={16} weight="medium" color={theme.muted}>{label}</Text>
   );
 }
 
-function SectionHeading(label) {
+function Tags(theme, items) {
   return (
-    <Frame name="heading" flex="row" w="fill" gap={14} items="center">
-      <Text font="Inter" size={13} weight="medium" color={theme.foreground} letterSpacing={2.34} textCase="upper">{label}</Text>
-      <Frame name="rule" grow={1} h={1} bg={theme.line} />
-    </Frame>
+    <Text font="Inter" size={13} color={theme.muted}>{items.join(" · ")}</Text>
   );
 }
 
-function Tags(items) {
-  return (
-    <Frame name="tags" flex="row" w="fill" gap={6} wrap rowGap={6}>
-      {items.map((item) => Badge(item))}
-    </Frame>
-  );
-}
-
-function Screen({ name, width, padX, padTop, blob, headlineSize, headlineLeading, headlineMinH, stackDates, shortSchool }) {
+function Screen({ name, theme, width, padX, padTop, blob, stackDates, shortSchool }) {
   return (
     <Component name={name} flex="col" w={width} items="center" bg={theme.background}>
-      <Frame name="column" flex="col" w="fill" maxW={768} px={padX} pt={padTop} pb={96} gap={80}>
+      <Frame name="column" flex="col" w="fill" maxW={600} px={padX} pt={padTop} pb={80} gap={56}>
         <Frame name="hero" flex="col" w="fill" gap={20}>
-          <Frame name="hero-top" flex="row" w="fill" justify="between" items="start" gap={24}>
-            <Frame name="identity" flex="col" gap={4} grow={1}>
-              <Text font="Inter" size={24} weight="medium" color={theme.foreground} letterSpacing={-0.6}>{data.name}</Text>
-              <Text font="Inter" size={14} color={theme.foreground}>{data.role}</Text>
-            </Frame>
-            <Frame name="blobatar" w={blob} h={blob} bg={theme.accent} rounded={999} />
-          </Frame>
-          <Text font="Inter" size={headlineSize} weight="medium" color={theme.foreground} w="fill" minH={headlineMinH} textAutoResize="height" lineHeight={headlineLeading} letterSpacing={-0.75}>{data.headline}</Text>
-          <Text font="Inter" size={16} color={theme.foreground} w="fill" textAutoResize="height">{data.summary}</Text>
-          <Frame name="actions" flex="row" w="fill" gap={20} wrap rowGap={12} items="center">
-            <Frame name="button" flex="row" justify="center" items="center" py={8} px={16} bg={theme.accent} rounded={6} minH={44}>
-              <Text font="Inter" size={14} weight="medium" color={theme.foreground}>Get in touch</Text>
-            </Frame>
-            {data.socials.map((item) => (
-              <Frame name="text-link" flex="row" items="center" minH={44}>
-                <Text font="Inter" size={14} color={theme.foreground}>{item}</Text>
+          <Frame name="hero-top" flex="row" w="fill" justify="between" items="start" gap={16}>
+            <Frame name="identity" flex="row" gap={12} items="center" grow={1}>
+              <Frame name="blobatar" w={blob} h={blob} bg={theme.accent} rounded={999} />
+              <Frame name="identity-copy" flex="col" gap={2}>
+                <Text font="Inter" size={18} weight={600} color={theme.foreground} letterSpacing={-0.27}>{data.name}</Text>
+                <Text font="Inter" size={15} color={theme.muted}>{data.role}</Text>
               </Frame>
-            ))}
+            </Frame>
+            <Frame name="hero-actions" flex="row" gap={12} items="center">
+              {data.socials.map((item) => (
+                <Text font="Inter" size={13} color={theme.muted}>{item}</Text>
+              ))}
+              <Frame name="theme-switch" w={28} h={28} rounded={8} stroke={theme.line} />
+            </Frame>
           </Frame>
+          <Text font="Inter" size={16} weight="medium" color={theme.foreground} w="fill" textAutoResize="height" lineHeight="160%">{data.headline}</Text>
+          <Text font="Inter" size={16} color={theme.secondary} w="fill" textAutoResize="height" lineHeight="160%">{data.summary}</Text>
+          <Text font="Inter" size={15} color={theme.muted}>Get in touch</Text>
         </Frame>
 
         <Frame name="experience" flex="col" w="fill" gap={10}>
-          {SectionHeading("Experience")}
+          {SectionHeading(theme, "Experience")}
           {data.work.map((job, index) => (
-            <Frame name="job" flex="col" w="fill" gap={14} pt={index === 0 ? 20 : 30} pb={30}>
+            <Frame name="job" flex="row" w="fill" gap={12} pt={index === 0 ? 8 : 10} pb={10}>
+              <Frame name="logo" w={job.wide ? 88 : 40} h={40} rounded={10} bg={theme.logo} stroke={theme.line} />
+              <Frame name="job-copy" flex="col" grow={1} gap={4}>
               <Frame name="meta" flex={stackDates ? "col" : "row"} w="fill" justify="between" items={stackDates ? "start" : "baseline"} gap={8}>
-                <Frame name="title-line" flex="row" gap={10} wrap rowGap={4} items="baseline">
-                  <Text font="Inter" size={18} weight={600} color={theme.foreground} letterSpacing={-0.36}>{job.company}</Text>
-                  <Text font="Inter" size={15} weight="medium" color={theme.foreground}>{job.title}</Text>
+                <Frame name="title-line" flex="row" gap={6} wrap rowGap={4} items="baseline">
+                  <Text font="Inter" size={16} weight={500} color={theme.foreground}>{job.company}</Text>
+                  <Text font="Inter" size={16} color={theme.muted}>, {job.title}</Text>
                 </Frame>
-                <Text font="Inter" size={13} color={theme.foreground}>{job.dates}</Text>
+                <Text font="Inter" size={14} color={theme.muted}>{job.dates}</Text>
               </Frame>
-              <Text font="Inter" size={16} color={theme.foreground} w="fill" textAutoResize="height" lineHeight="150%">{job.description}</Text>
-              {Tags(job.technologies)}
+              <Text font="Inter" size={15} color={theme.secondary} w="fill" textAutoResize="height" lineHeight="155%">{job.description}</Text>
+              <Text font="Inter" size={13} color={theme.muted}>{job.technologies.join(" · ")}</Text>
+              </Frame>
             </Frame>
           ))}
         </Frame>
 
         <Frame name="projects" flex="col" w="fill" gap={10}>
-          {SectionHeading("Projects")}
-          {data.projects.map((project, index) => (
-            <Frame name="project" flex="col" w="fill" gap={14} pt={index === 0 ? 20 : 30} pb={30}>
-              <Frame name="title-line" flex="row" gap={10} wrap rowGap={4} items="baseline">
-                <Text font="Inter" size={18} weight={600} color={theme.foreground} letterSpacing={-0.36}>{project.name}</Text>
-                <Text font="Inter" size={15} weight="medium" color={theme.foreground}>{project.tags}</Text>
+          {SectionHeading(theme, "Projects")}
+          {data.projects.map((project) => (
+            <Frame name="project" flex="col" w="fill" gap={4} py={10}>
+              <Frame name="title-line" flex="row" gap={6} wrap rowGap={4} items="baseline">
+                <Text font="Inter" size={16} weight={500} color={theme.foreground}>{project.name}</Text>
+                <Text font="Inter" size={16} color={theme.muted}>, {project.tags}</Text>
               </Frame>
-              <Text font="Inter" size={16} color={theme.foreground} w="fill" textAutoResize="height" lineHeight="150%">{project.description}</Text>
-              {Tags(project.techStack)}
+              <Text font="Inter" size={15} color={theme.secondary} w="fill" textAutoResize="height" lineHeight="155%">{project.description}</Text>
             </Frame>
           ))}
         </Frame>
 
         <Frame name="education" flex="col" w="fill" gap={10}>
-          {SectionHeading("Education")}
+          {SectionHeading(theme, "Education")}
           {data.education.map((edu) => (
-            <Frame name="school" flex="col" w="fill" gap={2} py={20}>
-              <Text font="Inter" size={18} weight={600} color={theme.foreground}>{edu.degree}</Text>
-              <Text font="Inter" size={14} weight="medium" color={theme.foreground}>{shortSchool && edu.shortSchool ? edu.shortSchool : edu.school}</Text>
-              <Text font="Inter" size={14} color={theme.foreground}>{edu.location}</Text>
+            <Frame name="school" flex="row" w="fill" gap={12} py={10}>
+              <Frame name="logo" w={88} h={40} rounded={10} bg={theme.logo} stroke={theme.line} />
+              <Frame name="school-copy" flex="col" gap={2}>
+                <Text font="Inter" size={16} weight={500} color={theme.foreground}>{edu.degree}</Text>
+                <Text font="Inter" size={15} color={theme.secondary}>{shortSchool && edu.shortSchool ? edu.shortSchool : edu.school}</Text>
+                <Text font="Inter" size={13} color={theme.muted}>{edu.location}</Text>
+              </Frame>
             </Frame>
           ))}
         </Frame>
 
-        <Frame name="skills" flex="col" w="fill" gap={20}>
-          {SectionHeading("Skills")}
-          {Tags(data.skills)}
+        <Frame name="skills" flex="col" w="fill" gap={12}>
+          {SectionHeading(theme, "Skills")}
+          {Tags(theme, data.skills)}
         </Frame>
 
         <Frame name="footer" flex="col" w="fill" gap={8} pt={8}>
-          <Text font="Inter" size={18} weight="medium" color={theme.foreground}>Have something in mind? Get in touch.</Text>
-          <Text font="Inter" size={14} color={theme.foreground}>{data.email}</Text>
-          <Text font="Inter" size={12} color={theme.foreground}>© 2026 Praneeth Ravuri</Text>
+          <Text font="Inter" size={15} color={theme.secondary}>Have something in mind? Get in touch.</Text>
+          <Text font="Inter" size={14} color={theme.muted}>{data.email}</Text>
+          <Text font="Inter" size={13} color={theme.muted}>© 2026 Praneeth Ravuri</Text>
         </Frame>
       </Frame>
     </Component>
@@ -247,9 +258,15 @@ function Screen({ name, width, padX, padTop, blob, headlineSize, headlineLeading
 }
 
 return (
-  <Frame name="Portfolio board" flex="row" gap={80} p={48} items="start" bg={theme.background}>
-    {Screen({ name: "Portfolio Desktop", width: 1280, padX: 24, padTop: 96, blob: 76, headlineSize: 30, headlineLeading: "120%", headlineMinH: 72, stackDates: false, shortSchool: false })}
-    {Screen({ name: "Portfolio Mobile", width: 390, padX: 20, padTop: 64, blob: 56, headlineSize: 24, headlineLeading: "138%", headlineMinH: 108, stackDates: true, shortSchool: true })}
+  <Frame name="Portfolio board" flex="col" gap={80} p={48} items="start" bg="#E8E6E1">
+    <Frame name="Light frames" flex="row" gap={80} items="start">
+      {Screen({ name: "Portfolio Desktop Light", theme: lightTheme, width: 1280, padX: 24, padTop: 96, blob: 48, stackDates: false, shortSchool: false })}
+      {Screen({ name: "Portfolio Mobile Light", theme: lightTheme, width: 390, padX: 24, padTop: 64, blob: 48, stackDates: true, shortSchool: true })}
+    </Frame>
+    <Frame name="Dark frames" flex="row" gap={80} items="start">
+      {Screen({ name: "Portfolio Desktop Dark", theme: darkTheme, width: 1280, padX: 24, padTop: 96, blob: 48, stackDates: false, shortSchool: false })}
+      {Screen({ name: "Portfolio Mobile Dark", theme: darkTheme, width: 390, padX: 24, padTop: 64, blob: 48, stackDates: true, shortSchool: true })}
+    </Frame>
   </Frame>
 );
 `;
@@ -261,7 +278,7 @@ const seedFig = join(work, "seed.fig");
 const renderedFig = join(work, "rendered.fig");
 writeFileSync(
   seedHtml,
-  '<!DOCTYPE html><html><body style="background:#1e1e1c;color:#d8cbb3;font-family:Inter">seed</body></html>\n'
+  '<!DOCTYPE html><html><body style="background:#fdfdfc;color:#1a1714;font-family:Inter">seed</body></html>\n'
 );
 
 function run(args) {

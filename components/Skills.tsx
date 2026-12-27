@@ -1,17 +1,12 @@
 import { data } from "@/app/data/resume";
-import { Badge } from "@/components/ui/badge";
 
 export function Skills() {
   return (
-    <section id="skills" aria-label="Skills" className="mt-20 scroll-mt-8 max-[600px]:mt-16">
-      <h2 className="mb-5 flex items-center gap-3.5 text-[13px] font-medium uppercase tracking-[0.18em] text-muted-foreground after:h-px after:flex-1 after:bg-line after:content-['']">
+    <section id="skills" aria-label="Skills" className="mt-14 scroll-mt-8">
+      <h2 className="mb-3 text-[16px] font-medium tracking-[-0.01em] text-muted-foreground">
         Skills
       </h2>
-      <div className="flex flex-wrap gap-1.5">
-        {data.skills.map((skill) => (
-          <Badge key={skill}>{skill}</Badge>
-        ))}
-      </div>
+      <p className="text-[15px] leading-[1.7] text-secondary">{data.skills.join(" · ")}</p>
     </section>
   );
 }

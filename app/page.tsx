@@ -2,6 +2,7 @@ import Hero from "@/components/Hero";
 import { WorkExperience } from "@/components/WorkExperience";
 import { Projects } from "@/components/Projects";
 import { Education } from "@/components/Education";
+import { Skills } from "@/components/Skills";
 import { Footer } from "@/components/Footer";
 
 export default function Home() {
@@ -14,6 +15,7 @@ export default function Home() {
       <WorkExperience />
       <Projects />
       <Education />
+      <Skills />
       <Footer />
     </main>
   );

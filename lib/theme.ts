@@ -34,5 +34,10 @@ export function resolveTheme(): ThemeName {
   return storedTheme() ?? systemTheme();
 }
 
-/** Runs before first paint so the stored or system theme is already on <html>. */
-export const THEME_INIT_SCRIPT = `(function(){try{var k=${JSON.stringify(THEME_STORAGE_KEY)};var s=localStorage.getItem(k);var d=s==="dark"||(s!=="light"&&window.matchMedia("(prefers-color-scheme: dark)").matches);var r=document.documentElement;r.classList.toggle("dark",d);r.classList.toggle("light",!d);r.style.colorScheme=d?"dark":"light";var c=d?${JSON.stringify(THEME_DARK_COLOR)}:${JSON.stringify(THEME_LIGHT_COLOR)};var m=document.querySelectorAll('meta[name="theme-color"]');for(var i=0;i<m.length;i++){m[i].setAttribute("content",c);m[i].removeAttribute("media");}}catch(e){}})();`;
+/**
+ * Runs before first paint so the stored or system theme is already on <html>.
+ * Keep this a static string. Interpolating values into inline script text is
+ * what CodeQL flags as improper code sanitization.
+ */
+export const THEME_INIT_SCRIPT =
+  '(function(){try{var k="theme";var s=localStorage.getItem(k);var d=s==="dark"||(s!=="light"&&window.matchMedia("(prefers-color-scheme: dark)").matches);var r=document.documentElement;r.classList.toggle("dark",d);r.classList.toggle("light",!d);r.style.colorScheme=d?"dark":"light";var c=d?"#161513":"#fdfdfc";var m=document.querySelectorAll(\'meta[name="theme-color"]\');for(var i=0;i<m.length;i++){m[i].setAttribute("content",c);m[i].removeAttribute("media");}}catch(e){}})();';

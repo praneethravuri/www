@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "analyze": "ANALYZE=true next build --webpack",
+    "ui:add": "shadcn add",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "prepare": "husky",
@@ -52,6 +53,7 @@
     "husky": "^9.1.7",
     "lint-staged": "^17.6.3",
     "prettier": "^3.10.2",
+    "shadcn": "4.24.1",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3"
   },

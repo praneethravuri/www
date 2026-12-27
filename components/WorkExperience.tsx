@@ -1,43 +1,40 @@
 import { data } from "@/app/data/resume";
-import { Badge } from "@/components/ui/badge";
+import { OrgLogo } from "@/components/OrgLogo";
 
 export function WorkExperience() {
   return (
-    <section id="experience" aria-label="Experience" className="mt-20 scroll-mt-8">
-      <h2 className="mb-2.5 flex items-center gap-3.5 text-[13px] font-medium uppercase tracking-[0.18em] text-muted-foreground after:h-px after:flex-1 after:bg-line after:content-['']">
+    <section id="experience" aria-label="Experience" className="mt-14 scroll-mt-8">
+      <h2 className="mb-3 text-[16px] font-medium tracking-[-0.01em] text-muted-foreground">
         Experience
       </h2>
-
-      <div className="flex flex-col">
-        {data.work.map((job, index) => (
-          <div key={index} className={`py-7.5 ${index === 0 ? "pt-5" : ""}`}>
-            {/* Top row */}
-            <div className="flex items-center gap-3.5">
-              <div>
-                <div className="flex items-baseline gap-2.5 flex-wrap">
-                  <h3 className="text-[18px] font-semibold text-ink tracking-[-0.02em]">
+      <div className="flex flex-col gap-0.5">
+        {data.work.map((job) => (
+          <article key={job.company} className="list-row">
+            <div className="flex items-start gap-3">
+              {"logo" in job && job.logo ? (
+                <OrgLogo
+                  src={job.logo}
+                  name={job.company}
+                  wide={"logoWide" in job && job.logoWide === true}
+                />
+              ) : null}
+              <div className="min-w-0 flex-1">
+                <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+                  <h3 className="text-[16px] font-medium text-ink">
                     {job.company}
+                    <span className="font-normal text-muted-foreground">, {job.title}</span>
                   </h3>
-                  <span className="text-[15px] text-muted-foreground font-medium">{job.title}</span>
+                  <p className="shrink-0 text-[14px] text-muted-foreground sm:text-right">
+                    {job.startDate} – {job.endDate}
+                  </p>
                 </div>
-                <p className="text-[13px] text-faint mt-1 font-normal tabular-nums">
-                  {job.startDate} – {job.endDate} · {job.location}
+                <p className="mt-1 text-[15px] leading-[1.55] text-secondary">{job.description}</p>
+                <p className="mt-1 text-[13px] text-muted-foreground">
+                  {job.technologies.join(" · ")}
                 </p>
               </div>
             </div>
-
-            {/* Description */}
-            <p className="text-[16px] text-body mt-3.5 font-normal text-pretty">
-              {job.description}
-            </p>
-
-            {/* Tech tags */}
-            <div className="flex flex-wrap gap-1.5 mt-3.5">
-              {job.technologies.map((tech, techIndex) => (
-                <Badge key={techIndex}>{tech}</Badge>
-              ))}
-            </div>
-          </div>
+          </article>
         ))}
       </div>
     </section>

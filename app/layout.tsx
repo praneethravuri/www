@@ -11,6 +11,7 @@ import "blobatar/motion.css";
 import "blobatar/gaze.css";
 import "./globals.css";
 import { data } from "@/app/data/resume";
+import { THEME_DARK_COLOR, THEME_INIT_SCRIPT, THEME_LIGHT_COLOR } from "@/lib/theme";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
@@ -22,7 +23,11 @@ const lastUpdatedDateTime = `${data.lastUpdated}T00:00:00+00:00`;
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#1E1E1C",
+  colorScheme: "light dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: THEME_LIGHT_COLOR },
+    { media: "(prefers-color-scheme: dark)", color: THEME_DARK_COLOR },
+  ],
 };
 
 export const metadata: Metadata = {
@@ -100,8 +105,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
         <link rel="describedby" href="/llms.txt" type="text/plain" />
       </head>
       <body className={`${inter.variable} font-sans antialiased relative min-h-screen`}>

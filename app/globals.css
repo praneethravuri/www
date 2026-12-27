@@ -1,24 +1,74 @@
 @import "tailwindcss";
 
-/* Three-color dark palette; hover shades blend blue toward charcoal. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Light editorial palette. Dark tokens live on html.dark and the no-JS system fallback. */
 :root {
+  color-scheme: light;
+  --accent: #1a1714;
+  --background: #fdfdfc;
+  --foreground: #1a1714;
+  --ink: #1a1714;
+  --body: #1a1714;
+  --secondary: #595853;
+  --muted-foreground: #6f6e68;
+  --faint: #6f6e68;
+  --line: #e5e5e3;
+  --line-strong: #d4d4d0;
+  --card: #fdfdfc;
+  --primary: #1a1714;
+  --primary-foreground: #fdfdfc;
+  --selection-bg: #1a1714;
+  --selection-fg: #fdfdfc;
+  --scrollbar-thumb: var(--line-strong);
+  --scrollbar-thumb-hover: #bdbdb8;
+  --row-hover: color-mix(in srgb, var(--ink) 5%, transparent);
+}
+
+html.dark {
   color-scheme: dark;
-  --accent: #2f6bff;
-  --background: #1e1e1c;
-  --foreground: #d8cbb3;
-  --ink: #d8cbb3;
-  --body: #d8cbb3;
-  --muted-foreground: #d8cbb3;
-  --faint: #d8cbb3;
-  --line: color-mix(in srgb, var(--foreground) 18%, var(--background));
-  --line-strong: color-mix(in srgb, var(--foreground) 35%, var(--background));
-  --card: #1e1e1c;
-  --primary: #2f6bff;
-  --primary-foreground: #d8cbb3;
-  --selection-bg: #d8cbb3;
-  --selection-fg: #1e1e1c;
-  --scrollbar-thumb: var(--line);
-  --scrollbar-thumb-hover: var(--line-strong);
+  --accent: #f3efe6;
+  --background: #161513;
+  --foreground: #f3efe6;
+  --ink: #f3efe6;
+  --body: #f3efe6;
+  --secondary: #c8c3b8;
+  --muted-foreground: #9a958b;
+  --faint: #9a958b;
+  --line: #2f2d29;
+  --line-strong: #45423c;
+  --card: #161513;
+  --primary: #f3efe6;
+  --primary-foreground: #161513;
+  --selection-bg: #f3efe6;
+  --selection-fg: #161513;
+  --scrollbar-thumb: var(--line-strong);
+  --scrollbar-thumb-hover: #5c5850;
+  --row-hover: color-mix(in srgb, var(--ink) 8%, transparent);
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not(.light) {
+    color-scheme: dark;
+    --accent: #f3efe6;
+    --background: #161513;
+    --foreground: #f3efe6;
+    --ink: #f3efe6;
+    --body: #f3efe6;
+    --secondary: #c8c3b8;
+    --muted-foreground: #9a958b;
+    --faint: #9a958b;
+    --line: #2f2d29;
+    --line-strong: #45423c;
+    --card: #161513;
+    --primary: #f3efe6;
+    --primary-foreground: #161513;
+    --selection-bg: #f3efe6;
+    --selection-fg: #161513;
+    --scrollbar-thumb: var(--line-strong);
+    --scrollbar-thumb-hover: #5c5850;
+    --row-hover: color-mix(in srgb, var(--ink) 8%, transparent);
+  }
 }
 
 @theme inline {
@@ -27,16 +77,15 @@
   --color-foreground: var(--foreground);
   --color-ink: var(--ink);
   --color-body: var(--body);
+  --color-secondary: var(--secondary);
   --color-faint: var(--faint);
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
 
-  /* shadcn semantic tokens mapped onto the palette */
   --color-card: var(--card);
   --color-card-foreground: var(--body);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--card);
   --color-secondary-foreground: var(--body);
   --color-muted: var(--card);
   --color-muted-foreground: var(--muted-foreground);
@@ -69,7 +118,7 @@
     font-size: 16px;
     line-height: 1.5;
     font-weight: 400;
-    letter-spacing: -0.00875em;
+    letter-spacing: -0.011em;
     font-optical-sizing: auto;
     font-feature-settings:
       "liga" 1,
@@ -79,6 +128,9 @@
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
     overflow-x: hidden;
+    transition:
+      background-color 150ms ease,
+      color 150ms ease;
   }
 
   a {
@@ -129,13 +181,102 @@
   }
 }
 
-/* Filled action buttons use a smooth darker-blue hover state. */
-.portfolio-button {
-  background-color: var(--accent);
-  color: var(--foreground);
-  transition: background-color 200ms ease;
+/* Rows stay visible on first paint. Hover only tints the already-rendered surface. */
+.list-row {
+  margin-inline: -12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  transition: background-color 150ms ease;
 }
 
-.portfolio-button:hover {
-  background-color: color-mix(in srgb, var(--accent) 75%, var(--background));
+.list-row:hover,
+.list-row:focus-within {
+  background: var(--row-hover);
+}
+
+.org-logo {
+  display: inline-flex;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--line);
+  transition: transform 150ms ease;
+}
+
+.org-logo img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.org-logo-wide {
+  width: 88px;
+}
+
+.org-logo-wide img {
+  width: 80px;
+  height: 28px;
+}
+
+.org-logo-dark {
+  background: #111110;
+}
+
+.list-row:hover .org-logo,
+.list-row:focus-within .org-logo {
+  transform: translateY(-1px);
+}
+
+.theme-toggle {
+  display: inline-flex;
+  width: 28px;
+  height: 28px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  margin-top: -4px;
+  border-radius: 8px;
+  color: var(--muted-foreground);
+  transition:
+    color 150ms ease,
+    background-color 150ms ease;
+}
+
+.theme-toggle:hover {
+  color: var(--ink);
+  background: var(--row-hover);
+}
+
+.theme-icon-sun {
+  display: none;
+}
+
+html.dark .theme-icon-sun {
+  display: block;
+}
+
+html.dark .theme-icon-moon {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not(.light) .theme-icon-sun {
+    display: block;
+  }
+
+  html:not(.light) .theme-icon-moon {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .list-row:hover .org-logo,
+  .list-row:focus-within .org-logo {
+    transform: none;
+  }
 }

@@ -26,13 +26,13 @@ function PointerAvatar({ name }: { name: string }) {
       aria-label={playing ? "Pause avatar animation" : "Resume avatar animation"}
       aria-pressed={!playing}
       title={playing ? "Pause animation" : "Resume animation"}
-      className="size-14 shrink-0 cursor-pointer sm:size-[76px]"
+      className="size-12 shrink-0 cursor-pointer"
     >
       <Blobatar
         ref={ref}
         name={name}
         animate={playing ? "always" : undefined}
-        palette={{ head: "#2F6BFF", eye: "#1E1E1C" }}
+        palette={{ head: "#2F6BFF", eye: "#fdfdfc" }}
         className="size-full"
         aria-hidden="true"
       />

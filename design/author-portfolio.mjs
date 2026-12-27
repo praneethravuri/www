@@ -156,7 +156,7 @@ const darkTheme = defineVars(
   { mode: "Dark" }
 );
 
-const data = ${JSON.stringify(data)};
+const data = ${JSON.stringify(data, null, 2)};
 
 function SectionHeading(theme, label) {
   return (
@@ -272,6 +272,10 @@ return (
 `;
 
 writeFileSync(join(root, "design/portfolio.jsx"), jsx.trim() + "\n");
+execFileSync("pnpm", ["exec", "prettier", "--write", "design/portfolio.jsx"], {
+  cwd: root,
+  stdio: "inherit",
+});
 
 const seedHtml = join(work, "seed.html");
 const seedFig = join(work, "seed.fig");
